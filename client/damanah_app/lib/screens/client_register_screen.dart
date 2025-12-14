@@ -24,8 +24,16 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
   final AuthService _authService = AuthService();
 
   bool _isLoading = false;
+
+  // ---------- Profile Image ----------
+  String? _profileImagePath;
+  String? _profileImageName;
+  // ----------------------------------
+
+  // ---------- Identity Document ----------
   String? _identityFilePath; // مسار الهوية
   String? _identityFileName;
+  // --------------------------------------
 
   @override
   void dispose() {
@@ -53,6 +61,19 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(snackBar);
+  }
+
+  Future<void> _pickProfileImage() async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.image, // ✅ صور فقط
+    );
+
+    if (result != null && result.files.single.path != null) {
+      setState(() {
+        _profileImagePath = result.files.single.path!;
+        _profileImageName = result.files.single.name;
+      });
+    }
   }
 
   Future<void> _pickIdentityDocument() async {
@@ -91,6 +112,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
         password: _passwordController.text.trim(),
         phone: _phoneController.text.trim(),
         identityFilePath: _identityFilePath!,
+        profileImagePath: _profileImagePath, // ✅ جديد (اختياري)
       );
 
       debugPrint("Register response: $res");
@@ -192,6 +214,64 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                   key: _formKey,
                   child: Column(
                     children: [
+// ================= Profile Image (Centered) =================
+const SizedBox(height: 8),
+
+GestureDetector(
+  onTap: _pickProfileImage,
+  child: Stack(
+    alignment: Alignment.center,
+    children: [
+      CircleAvatar(
+        radius: 48, // 🔥 كبرنا الحجم
+        backgroundColor: Colors.white12,
+        backgroundImage: _profileImagePath != null
+            ? FileImage(File(_profileImagePath!))
+            : null,
+        child: _profileImagePath == null
+            ? const Icon(
+                Icons.person,
+                size: 48,
+                color: Colors.white70,
+              )
+            : null,
+      ),
+
+      // أيقونة الكاميرا
+      Positioned(
+        bottom: 0,
+        right: 0,
+        child: Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: Colors.black87,
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 1),
+          ),
+          child: const Icon(
+            Icons.camera_alt,
+            size: 16,
+            color: Colors.white,
+          ),
+        ),
+      ),
+    ],
+  ),
+),
+
+const SizedBox(height: 8),
+
+Text(
+  "Tap to add profile photo (optional)",
+  style: TextStyle(
+    color: Colors.white.withOpacity(0.7),
+    fontSize: 13,
+  ),
+),
+
+const SizedBox(height: 20),
+// ============================================================
+
                       // Name
                       TextFormField(
                         controller: _nameController,
@@ -200,8 +280,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                           filled: true,
                           fillColor: inputFill,
                           hintText: "Full name",
-                          hintStyle:
-                              const TextStyle(color: Colors.white54),
+                          hintStyle: const TextStyle(color: Colors.white54),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none,
@@ -229,8 +308,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                           filled: true,
                           fillColor: inputFill,
                           hintText: "Email",
-                          hintStyle:
-                              const TextStyle(color: Colors.white54),
+                          hintStyle: const TextStyle(color: Colors.white54),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none,
@@ -262,8 +340,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                           filled: true,
                           fillColor: inputFill,
                           hintText: "Phone number",
-                          hintStyle:
-                              const TextStyle(color: Colors.white54),
+                          hintStyle: const TextStyle(color: Colors.white54),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none,
@@ -292,8 +369,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                           filled: true,
                           fillColor: inputFill,
                           hintText: "Password",
-                          hintStyle:
-                              const TextStyle(color: Colors.white54),
+                          hintStyle: const TextStyle(color: Colors.white54),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none,
@@ -325,8 +401,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                           filled: true,
                           fillColor: inputFill,
                           hintText: "Confirm password",
-                          hintStyle:
-                              const TextStyle(color: Colors.white54),
+                          hintStyle: const TextStyle(color: Colors.white54),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide.none,
@@ -385,13 +460,11 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
-                                  _identityFileName ??
-                                      "Upload your national ID",
+                                  _identityFileName ?? "Upload your national ID",
                                   style: TextStyle(
-                                    color:
-                                        _identityFilePath == null
-                                            ? Colors.white54
-                                            : Colors.white,
+                                    color: _identityFilePath == null
+                                        ? Colors.white54
+                                        : Colors.white,
                                     fontSize: 14,
                                   ),
                                   overflow: TextOverflow.ellipsis,
@@ -410,8 +483,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _handleRegister,
                           style: ElevatedButton.styleFrom(
-                            padding:
-                                const EdgeInsets.symmetric(vertical: 16),
+                            padding: const EdgeInsets.symmetric(vertical: 16),
                             backgroundColor: primaryButton,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(40),
@@ -446,8 +518,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                              builder: (_) =>
-                                  const LoginScreen(role: 'client'),
+                              builder: (_) => const LoginScreen(role: 'client'),
                             ),
                           );
                         },
