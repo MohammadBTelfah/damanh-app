@@ -392,6 +392,10 @@ exports.login = async (req, res) => {
       });
     }
 
+    if (!client.isActive) {
+      return res.status(403).json({ message: "Account is inactive" });
+    }
+
     const token = signToken(client._id);
 
     return res.json({

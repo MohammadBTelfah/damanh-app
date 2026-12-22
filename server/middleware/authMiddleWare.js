@@ -43,6 +43,15 @@ exports.protect = async (req, res, next) => {
       return res.status(401).json({ message: "Session expired. Please log in again." });
     }
 
+    // Checked here, on every request, so a token stops working as soon as an admin
+    // deactivates the account, and never works before the e-mail is verified
+    if (user.emailVerified === false) {
+      return res.status(403).json({ message: "Please verify your email first" });
+    }
+    if (user.isActive === false) {
+      return res.status(403).json({ message: "Account is inactive" });
+    }
+
     // ✅ نخلي role موجود حتى لو مش مخزن بالـ DB
     req.user = {
       ...user.toObject(),
