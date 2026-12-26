@@ -11,7 +11,7 @@ npm install
 npm run dev        # http://localhost:3000 (the API allows this origin)
 ```
 
-The API address comes from `VITE_API_BASE_URL` or `REACT_APP_API_BASE_URL` (see `.env.production`). Without one it uses `http://localhost:5000`.
+The API address comes from `VITE_API_BASE_URL` or `REACT_APP_API_BASE_URL` (see `.env.example`). Without one it uses `http://localhost:5000`.
 
 ## Before committing
 

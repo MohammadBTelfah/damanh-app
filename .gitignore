@@ -20,3 +20,15 @@ admin/.env
 
 # Local JDK (do not commit)
 client/**/oracleJdk-27/
+
+# Environment files and signing keys never go to git; .env.example does
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+*.local.json
+
+# Large brand exports, kept locally
+damanah-brand/
