@@ -9,8 +9,11 @@ dotenv.config();
 
 const app = express();
 
-// Render runs behind one proxy: needed for correct client IPs in rate limiting
-app.set("trust proxy", 1);
+// Proxies between the visitor and this server, needed for correct client IPs in
+// rate limiting. Too high lets a visitor fake their address, so measure it per host.
+const proxyHops = Number(process.env.TRUST_PROXY_HOPS || 1);
+if (!Number.isInteger(proxyHops) || proxyHops < 0 || proxyHops > 10) throw new Error("TRUST_PROXY_HOPS must be a whole number from 0 to 10");
+app.set("trust proxy", proxyHops);
 app.use(helmet({
   contentSecurityPolicy: {
     useDefaults: true,
@@ -57,6 +60,13 @@ const contractRoutes = require("./routes/contractRoutes");
 
 app.get("/", (req, res) => {
   res.json({ message: "Damanah API is running 🚀" });
+});
+
+// Render's health check: 503 until the database is connected. The caller sees only
+// their own address, which shows whether TRUST_PROXY_HOPS is right.
+app.get("/health", (req, res) => {
+  const db = mongoose.connection.readyState === 1;
+  res.set("Cache-Control", "no-store").status(db ? 200 : 503).json({ ok: db, db: db ? "connected" : "disconnected", ip: req.ip });
 });
 
 // API routes
