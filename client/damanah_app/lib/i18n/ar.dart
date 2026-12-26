@@ -660,4 +660,9 @@ const Map<String, String> ar = {
   'JOD': 'د.أ',
   'Problem reported': 'تم الإبلاغ عن مشكلة',
   'Dispute resolved': 'تم حل النزاع',
+  'No connection. Check your internet and try again': 'لا يوجد اتصال. تأكد من الإنترنت وحاول مرة أخرى',
+  'The server took too long to answer. Try again': 'تأخر الخادم في الرد. حاول مرة أخرى',
+  'Add a symbol: {s}': 'أضف رمزاً: {s}',
+  'Use only English letters, numbers and {s}': 'استخدم فقط الحروف الإنجليزية والأرقام و {s}',
+  'A Jordanian national ID has 10 digits and starts with 2 or 9': 'الرقم الوطني الأردني 10 أرقام ويبدأ بـ 2 أو 9',
 };

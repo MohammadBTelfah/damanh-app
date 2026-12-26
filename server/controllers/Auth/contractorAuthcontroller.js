@@ -10,6 +10,7 @@ const sendEmail = require("../../utils/sendEmail");
 // ✅ استدعاء الخدمة الجديدة من المسار الصحيح
 const { extractNationalIdFromIdentity } = require("../../utils/identity_ocr");
 const isStrongPassword = require("../../utils/checkPassword");
+const { isJordanNationalId } = require("../../utils/nationalId");
 
 /* ===================== Helpers ===================== */
 
@@ -19,11 +20,6 @@ function normalizeEmail(email) {
 
 function normalizePhone(phone) {
   return String(phone || "").trim();
-}
-
-// ✅ الأردن: 10 أرقام ويبدأ بـ 2
-function isJordanNationalId(id) {
-  return typeof id === "string" && /^2\d{9}$/.test(id.trim());
 }
 
 async function ensureUniqueAcrossAll({ email, phone }) {

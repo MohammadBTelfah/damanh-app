@@ -594,10 +594,19 @@ class DErrorState extends StatelessWidget {
   Widget build(BuildContext context) => DEmptyState(
         icon: Icons.error_outline_rounded,
         title: tr('Something went wrong'),
-        message: message.replaceFirst('Exception: ', ''),
+        message: friendlyError(message),
         action: onRetry == null ? null : tr('Try again'),
         onAction: onRetry,
       );
+}
+
+/// Turns connection errors into plain words. Messages from the server pass through.
+String friendlyError(String message) {
+  if (message.contains('TimeoutException')) return tr('The server took too long to answer. Try again');
+  if (RegExp('ClientException|SocketException|HandshakeException|Failed host lookup').hasMatch(message)) {
+    return tr('No connection. Check your internet and try again');
+  }
+  return message.replaceFirst('Exception: ', '');
 }
 
 enum DTone { neutral, positive, negative }
@@ -615,7 +624,7 @@ void showDSnack(BuildContext context, String message, {DTone tone = DTone.neutra
         children: [
           Container(width: 6, height: 6, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
           const SizedBox(width: DSpace.x3),
-          Expanded(child: Text(message.replaceFirst('Exception: ', ''))),
+          Expanded(child: Text(friendlyError(message))),
         ],
       ),
     ));

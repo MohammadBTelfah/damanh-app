@@ -36,8 +36,8 @@ class _ScanIdScreenState extends State<ScanIdScreen> {
 
   /// ✅ استخراج الرقم الوطني الأردني
   String? _extractJordanNationalId(String text) {
-    // يبحث عن أي رقم يبدأ بـ 1 أو 2 ويتكون من 10 خانات
-    final regex = RegExp(r'\b[12]\d{9}\b');
+    // يبحث عن أي رقم يبدأ بـ 2 أو 9 ويتكون من 10 خانات
+    final regex = RegExp(r'\b[29]\d{9}\b');
     final match = regex.firstMatch(text);
     return match?.group(0);
   }

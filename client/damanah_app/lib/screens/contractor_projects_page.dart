@@ -210,7 +210,7 @@ class _ContractorProjectDetailsPageState
 
   void _snack(String msg) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(friendlyError(msg))));
   }
 
   // ---------------- UI ----------------
@@ -245,7 +245,7 @@ class _ContractorProjectDetailsPageState
         const SizedBox(height: 12),
         Center(
           child: Text(
-            _error!,
+            friendlyError(_error!),
             style: const TextStyle(color: DColors.textSecondary),
             textAlign: TextAlign.center,
           ),

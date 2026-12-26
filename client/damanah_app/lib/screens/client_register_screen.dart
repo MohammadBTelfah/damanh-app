@@ -170,12 +170,7 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
                   controller: _nationalIdController,
                   hint: tr('Filled in from the scan'),
                   keyboardType: TextInputType.number,
-                  validator: (v) {
-                    final s = (v ?? '').trim();
-                    if (s.isEmpty) return tr('Scan your ID or type the number');
-                    if (!RegExp(r'^2\d{9}$').hasMatch(s)) return 'A Jordanian national ID has 10 digits starting with 2';
-                    return null;
-                  },
+                  validator: nationalIdValidator,
                 ),
                 DField(
                   label: tr('Full name in English'),

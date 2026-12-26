@@ -1,4 +1,5 @@
 const Tesseract = require("tesseract.js");
+const { isJordanNationalId } = require("./nationalId");
 
 // ===========================
 // Helpers: Normalize
@@ -107,10 +108,10 @@ function extractJordanNationalId(text) {
   const ctxRegex =
     /(?:national\s*id|no|num|رقم\s*وطني|الرقم)[^\d\n]{0,10}(\d{10})/i;
   const ctx = t.match(ctxRegex);
-  if (ctx && ctx[1] && ctx[1].startsWith("2")) return ctx[1];
+  if (ctx && ctx[1] && isJordanNationalId(ctx[1])) return ctx[1];
 
-  // 2) أي رقم يبدأ بـ 2 وطوله 10 خانات (الأكثر شيوعاً بالأردن)
-  const candidates = t.match(/\b2\d{9}\b/g) || [];
+  // 2) أي رقم يبدأ بـ 2 أو 9 وطوله 10 خانات (الأكثر شيوعاً بالأردن)
+  const candidates = t.match(/\b[29]\d{9}\b/g) || [];
   if (candidates.length > 0) return candidates[0];
 
   // 3) أي 10 أرقام

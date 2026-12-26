@@ -190,7 +190,7 @@ class _WhatIfSheetState extends State<WhatIfSheet> {
           if (_error != null && !_loading)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: DSpace.page),
-              child: Text(_error!, style: DText.caption.copyWith(color: DColors.negative)),
+              child: Text(friendlyError(_error!), style: DText.caption.copyWith(color: DColors.negative)),
             ),
           SafeArea(
             top: false,

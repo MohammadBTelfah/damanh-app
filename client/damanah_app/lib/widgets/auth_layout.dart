@@ -198,7 +198,20 @@ String? strongPasswordValidator(String? v) {
   if (!RegExp(r'[A-Z]').hasMatch(s)) return tr('Add an uppercase letter');
   if (!RegExp(r'[a-z]').hasMatch(s)) return tr('Add a lowercase letter');
   if (!RegExp(r'\d').hasMatch(s)) return tr('Add a number');
-  if (!RegExp(r'[@$!%*?#&]').hasMatch(s)) return r'Add a symbol: @ $ ! % * ? # &';
+  const symbols = r'@ $ ! % * ? # &';
+  if (!RegExp(r'[@$!%*?#&]').hasMatch(s)) return tr('Add a symbol: {s}', {'s': symbols});
+  // The server refuses any other character
+  if (!RegExp(r'^[A-Za-z\d@$!%*?#&]+$').hasMatch(s)) {
+    return tr('Use only English letters, numbers and {s}', {'s': symbols});
+  }
+  return null;
+}
+
+/// Matches the server rule: 9 first for births before 2000, 2 from 2000 on.
+String? nationalIdValidator(String? v) {
+  final s = (v ?? '').trim();
+  if (s.isEmpty) return tr('Scan your ID or type the number');
+  if (!RegExp(r'^[29]\d{9}$').hasMatch(s)) return tr('A Jordanian national ID has 10 digits and starts with 2 or 9');
   return null;
 }
 
