@@ -28,7 +28,7 @@ const planStorage = new CloudinaryStorage({
   params: {
     folder: "damanah/plans", // سيتم حفظها في مجلد منفصل ومرتب
     resource_type: "auto",   // يدعم PDF والصور
-    allowed_formats: ["jpg", "png", "jpeg", "pdf"],
+    allowed_formats: ["jpg", "png", "jpeg", "webp", "pdf"],
   },
 });
 
@@ -47,6 +47,7 @@ const MB = 1024 * 1024;
 // Cloudinary allowed_formats still verifies the real format.
 const IMAGE_TYPES = ["jpg", "jpeg", "png", "webp"];
 const DOC_TYPES = ["jpg", "jpeg", "png", "pdf"];
+const PLAN_TYPES = [...DOC_TYPES, "webp"];
 
 // Size/count limits and a type check before anything is sent to Cloudinary
 function uploader(storage, allowed, fileSizeMb, files) {
@@ -61,7 +62,7 @@ function uploader(storage, allowed, fileSizeMb, files) {
 const uploadProfileImage = uploader(profileStorage, IMAGE_TYPES, 5, 1);
 const uploadIdentityDoc = uploader(docStorage, DOC_TYPES, 10, 2);
 const uploadContractorDoc = uploader(docStorage, DOC_TYPES, 10, 3);
-const uploadPlan = uploader(planStorage, DOC_TYPES, 15, 1);
+const uploadPlan = uploader(planStorage, PLAN_TYPES, 15, 1);
 const uploadProgressPhotos = uploader(progressStorage, IMAGE_TYPES, 8, 6);
 module.exports = {
   uploadProfileImage,
