@@ -1,5 +1,7 @@
 # Damanah · ضمانة
 
+**[Website](https://damanah.vercel.app/en)** · **[Download for Android](https://github.com/MohammadBTelfah/damanh-app/releases/latest/download/damanah.apk)** · **[الموقع بالعربية](https://damanah.vercel.app)**
+
 ![Damanah: know what your house costs before the first stone](site/public/og-en.png)
 
 Damanah helps a homeowner in Jordan price a house from a photo of its floor plan, compare offers from verified contractors, and pay stage by stage as the house is built. The app, the server messages and the site all work in Arabic and English.
