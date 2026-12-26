@@ -90,7 +90,7 @@ class ContractService {
         uri,
         headers: _headers(token), 
         body: jsonEncode(body),
-      ).timeout(const Duration(seconds: 90)); 
+      ).timeout(ApiConfig.timeout); 
 
       if (res.statusCode == 201 || res.statusCode == 200) {
         final decoded = jsonDecode(res.body);

@@ -18,7 +18,7 @@ class JccaNewsService {
 
     final res = await http
         .get(uri, headers: {'Accept': "application/json"})
-        .timeout(const Duration(seconds: 20));
+        .timeout(ApiConfig.timeout);
 
     // ✅ DEBUG (مهم جدًا لحل No news)
     print("NEWS status: ${res.statusCode}");

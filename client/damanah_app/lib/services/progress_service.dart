@@ -56,7 +56,7 @@ class ProgressService {
     for (final p in photos) {
       req.files.add(http.MultipartFile.fromBytes('photos', p.bytes, filename: p.name));
     }
-    final res = await http.Response.fromStream(await req.send().timeout(const Duration(seconds: 90)));
+    final res = await http.Response.fromStream(await req.send().timeout(ApiConfig.timeout));
     return Map<String, dynamic>.from(_decode(res)['contract'] as Map);
   }
 

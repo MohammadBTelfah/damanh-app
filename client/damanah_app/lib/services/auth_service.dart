@@ -17,8 +17,8 @@ class AuthService {
   static String get _contractorAccountBaseUrl => ApiConfig.join('/api/contractor/account');
 
   // ⏳ مهلة الاتصال الافتراضية (60 ثانية للرفع، 30 ثانية للطلبات العادية)
-  static const Duration _uploadTimeout = Duration(seconds: 60);
-  static const Duration _requestTimeout = Duration(seconds: 30);
+  static const Duration _uploadTimeout = ApiConfig.timeout;
+  static const Duration _requestTimeout = ApiConfig.timeout;
 
   /* ===================== HELPER: IMAGE COMPRESSION ===================== */
 

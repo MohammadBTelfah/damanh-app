@@ -58,7 +58,7 @@ class NotificationService {
     final uri = Uri.parse(ApiConfig.join("/api/notifications"));
 
     final res = await http.get(uri, headers: _authHeaders(token)).timeout(
-      const Duration(seconds: 30),
+      ApiConfig.timeout,
     );
 
     final decoded = _safeDecode(res.body);
@@ -80,7 +80,7 @@ class NotificationService {
     final uri = Uri.parse(ApiConfig.join("/api/notifications/unread-count"));
 
     final res = await http.get(uri, headers: _authHeaders(token)).timeout(
-      const Duration(seconds: 20),
+      ApiConfig.timeout,
     );
 
     final data = _safeJsonMap(res.body);
@@ -100,7 +100,7 @@ class NotificationService {
     final uri = Uri.parse(ApiConfig.join("/api/notifications/$id/read"));
 
     final res = await http.patch(uri, headers: _authHeaders(token)).timeout(
-      const Duration(seconds: 20),
+      ApiConfig.timeout,
     );
 
     if (res.statusCode == 200) return;
@@ -114,7 +114,7 @@ class NotificationService {
     final uri = Uri.parse(ApiConfig.join("/api/notifications"));
 
     final res = await http.delete(uri, headers: _authHeaders(token)).timeout(
-      const Duration(seconds: 20),
+      ApiConfig.timeout,
     );
 
     if (res.statusCode == 200) return;

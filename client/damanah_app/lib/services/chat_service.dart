@@ -36,7 +36,7 @@ class ChatService {
   Future<List<Map<String, dynamic>>> conversations() async {
     final res = await http
         .get(Uri.parse(ApiConfig.join('/api/chats')), headers: _headers(await _token()))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
     if (res.statusCode != 200) _fail(res, tr('Could not load messages'));
     final list = _map(res)['conversations'];
     return list is List ? list.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList() : [];
@@ -59,7 +59,7 @@ class ChatService {
           headers: _headers(await _token(), json: true),
           body: jsonEncode({'projectId': projectId, if (contractorId != null) 'contractorId': contractorId}),
         )
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
     if (res.statusCode != 200) _fail(res, tr('Could not open the conversation'));
     return Map<String, dynamic>.from(_map(res)['conversation'] as Map);
   }
@@ -68,7 +68,7 @@ class ChatService {
   Future<MessageBatch> messages(String conversationId, {String? after, String? before}) async {
     final q = {if (after != null) 'after': after, if (before != null) 'before': before};
     final uri = Uri.parse(ApiConfig.join('/api/chats/$conversationId/messages')).replace(queryParameters: q.isEmpty ? null : q);
-    final res = await http.get(uri, headers: _headers(await _token())).timeout(const Duration(seconds: 20));
+    final res = await http.get(uri, headers: _headers(await _token())).timeout(ApiConfig.timeout);
     if (res.statusCode != 200) _fail(res, tr('Could not load messages'));
     final m = _map(res);
     return MessageBatch(
@@ -88,7 +88,7 @@ class ChatService {
           headers: _headers(await _token(), json: true),
           body: jsonEncode({'text': text}),
         )
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
     if (res.statusCode != 201) _fail(res, tr('Could not send'));
     return Map<String, dynamic>.from(_map(res)['message'] as Map);
   }

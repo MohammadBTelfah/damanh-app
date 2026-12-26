@@ -64,7 +64,7 @@ class ProjectService {
 
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
 
@@ -86,7 +86,7 @@ class ProjectService {
 
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
 
@@ -171,7 +171,7 @@ class ProjectService {
           headers: _authHeaders(token, json: true),
           body: jsonEncode(body),
         )
-        .timeout(const Duration(seconds: 45));
+        .timeout(ApiConfig.timeout);
 
     final data = _safeJsonMap(res.body);
 
@@ -203,7 +203,7 @@ class ProjectService {
           headers: _authHeaders(token, json: true),
           body: jsonEncode({"selections": selections}),
         )
-        .timeout(const Duration(seconds: 60));
+        .timeout(ApiConfig.timeout);
 
     final data = _safeJsonMap(res.body);
 
@@ -223,7 +223,7 @@ class ProjectService {
     req.headers.addAll(_authHeaders(token));
     req.files.add(await http.MultipartFile.fromPath("planFile", filePath));
 
-    final streamed = await req.send().timeout(const Duration(seconds: 60));
+    final streamed = await req.send().timeout(ApiConfig.timeout);
     final res = await http.Response.fromStream(streamed);
 
     final map = _safeJsonMap(res.body);
@@ -270,7 +270,7 @@ class ProjectService {
 
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
 
@@ -292,7 +292,7 @@ class ProjectService {
 
     final res = await http
         .patch(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200) return;
     throw Exception("(${res.statusCode}) ${_errMsg(res)}");
@@ -307,7 +307,7 @@ class ProjectService {
     final uri = Uri.parse(ApiConfig.join("/api/projects/$projectId/estimate/preview"));
     final res = await http
         .post(uri, headers: _authHeaders(token, json: true), body: jsonEncode({"selections": selections}))
-        .timeout(const Duration(seconds: 60));
+        .timeout(ApiConfig.timeout);
     final data = _safeJsonMap(res.body);
     if (res.statusCode == 200 && data["estimation"] is Map) {
       return Map<String, dynamic>.from(data["estimation"] as Map);
@@ -320,7 +320,7 @@ class ProjectService {
   Future<void> openEstimateExcel({required String projectId}) async {
     final token = await _mustToken();
     final uri = Uri.parse(ApiConfig.join("/api/projects/$projectId/estimate/export-link"));
-    final res = await http.post(uri, headers: _authHeaders(token)).timeout(const Duration(seconds: 30));
+    final res = await http.post(uri, headers: _authHeaders(token)).timeout(ApiConfig.timeout);
     final data = _safeJsonMap(res.body);
     if (res.statusCode != 200 || data["url"] is! String) {
       throw Exception("(${res.statusCode}) ${data["message"] ?? tr('Could not prepare the file')}");
@@ -337,7 +337,7 @@ class ProjectService {
 
     final res = await http
         .patch(uri, headers: _authHeaders(token, json: true))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200) return;
 
@@ -355,7 +355,7 @@ class ProjectService {
 
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
     if (res.statusCode == 200) {
@@ -381,7 +381,7 @@ class ProjectService {
           headers: _authHeaders(token, json: true),
           body: jsonEncode({"contractorId": contractorId}),
         )
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200) return;
 
@@ -401,7 +401,7 @@ class ProjectService {
           headers: _authHeaders(token, json: true),
           body: jsonEncode({"contractorId": contractorId}),
         )
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200) return;
 
@@ -420,7 +420,7 @@ class ProjectService {
 
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
 
@@ -458,7 +458,7 @@ class ProjectService {
             if (durationMonths != null) "durationMonths": durationMonths,
           }),
         )
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200 || res.statusCode == 201) return;
 
@@ -473,7 +473,7 @@ class ProjectService {
 
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
 
@@ -497,7 +497,7 @@ class ProjectService {
 
     final res = await http
         .patch(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200) return;
 
@@ -518,7 +518,7 @@ class ProjectService {
 
     final res = await http
         .patch(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200) {
       return (_safeJsonMap(res.body)["message"] ?? tr('Offer rejected')).toString();
@@ -534,7 +534,7 @@ class ProjectService {
 
     final res = await http
         .patch(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200) return;
 
@@ -553,7 +553,7 @@ class ProjectService {
 
       final res = await http
           .get(uri, headers: _authHeaders(token))
-          .timeout(const Duration(seconds: 20));
+          .timeout(ApiConfig.timeout);
 
       final decoded = _safeDecode(res.body);
 
@@ -581,7 +581,7 @@ class ProjectService {
           headers: _authHeaders(token, json: true),
           body: jsonEncode({"status": newStatus}),
         )
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     if (res.statusCode == 200) return;
 
@@ -599,7 +599,7 @@ class ProjectService {
 
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
 
@@ -621,7 +621,7 @@ class ProjectService {
 
       final res = await http
           .get(uri, headers: _authHeaders(token))
-          .timeout(const Duration(seconds: 20));
+          .timeout(ApiConfig.timeout);
 
       final decoded = _safeDecode(res.body);
 
@@ -642,7 +642,7 @@ class ProjectService {
 
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
 
@@ -680,7 +680,7 @@ class ProjectService {
     final uri = Uri.parse(ApiConfig.join("/api/projects/my-contractors"));
     final res = await http
         .get(uri, headers: _authHeaders(token))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
 
     final decoded = _safeDecode(res.body);
 

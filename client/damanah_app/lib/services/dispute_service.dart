@@ -30,7 +30,7 @@ class DisputeService {
   Future<List<Map<String, dynamic>>> forProject(String projectId) async {
     final res = await http
         .get(Uri.parse(ApiConfig.join('/api/disputes/project/$projectId')), headers: await _headers())
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
     if (res.statusCode != 200) _fail(res, tr('Could not load problems'));
     final list = _map(res)['disputes'];
     return list is List ? list.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList() : [];
@@ -51,7 +51,7 @@ class DisputeService {
               'description': description,
               if (milestoneId != null) 'milestoneId': milestoneId,
             }))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
     if (res.statusCode != 201) _fail(res, tr('Could not send the report'));
     return Map<String, dynamic>.from(_map(res)['dispute'] as Map);
   }
@@ -59,7 +59,7 @@ class DisputeService {
   Future<Map<String, dynamic>> reply(String id, String text) async {
     final res = await http
         .post(Uri.parse(ApiConfig.join('/api/disputes/$id/comments')), headers: await _headers(), body: jsonEncode({'text': text}))
-        .timeout(const Duration(seconds: 30));
+        .timeout(ApiConfig.timeout);
     if (res.statusCode != 201) _fail(res, tr('Could not send the reply'));
     return Map<String, dynamic>.from(_map(res)['dispute'] as Map);
   }

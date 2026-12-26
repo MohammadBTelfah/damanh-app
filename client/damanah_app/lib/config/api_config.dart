@@ -8,6 +8,9 @@ class ApiConfig {
     defaultValue: 'https://damanah.onrender.com',
   );
 
+  // The free server sleeps after 15 idle minutes and needs up to a minute and a half to wake
+  static const Duration timeout = Duration(seconds: 90);
+
   static String join(String path) {
     // التأكد من عدم تكرار الـ slash
     final b = baseUrl.endsWith('/') ? baseUrl.substring(0, baseUrl.length - 1) : baseUrl;
