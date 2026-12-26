@@ -1,30 +1,25 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:damanah_app/main.dart';
+import 'package:damanah_app/i18n/i18n.dart';
+import 'package:damanah_app/screens/role_selection_screen.dart';
+import 'package:damanah_app/theme/app_theme.dart';
 
+/// The first screen opens in both languages with its two choices.
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+  for (final (lang, client, contractor) in [
+    ('en', 'Continue as client', 'Continue as contractor'),
+    ('ar', 'المتابعة كعميل', 'المتابعة كمقاول'),
+  ]) {
+    testWidgets('first screen in $lang', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await AppLang.instance.set(lang);
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.dark, home: const RoleSelectionScreen()));
+      await tester.pumpAndSettle();
+      expect(find.text(client), findsOneWidget);
+      expect(find.text(contractor), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }
