@@ -1,16 +1,17 @@
-# damanah_app
+# Damanah app
 
-A new Flutter project.
+The Flutter app for homeowners and contractors, in Arabic and English. See the [main README](../../README.md) for the whole project.
 
-## Getting Started
+```bash
+flutter pub get
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5000
+```
 
-This project is a starting point for a Flutter application.
+Without `API_BASE_URL` the app uses the published server.
 
-A few resources to get you started if this is your first Flutter project:
+Text is written in English with `tr('...')`, and Arabic lives in `lib/i18n/ar.json`. After editing it:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+node tool/gen_ar.js     # rebuilds lib/i18n/ar.dart
+node tool/check_ar.js   # finds text without Arabic
+```
