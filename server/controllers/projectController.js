@@ -5,7 +5,7 @@ const Contractor = require("../models/Contractor");
 
 const { generateBoqForProject } = require("../utils/boq");
 const { normalizePlanAnalysis } = require("../utils/planAnalysis");
-const { analyzeFloorPlanImage } = require("../utils/plan_vision");
+const { analyzeFloorPlanImage, planImageUrl, isPdf } = require("../utils/plan_vision");
 const mongoose = require("mongoose");
 const path = require("path");
 // =======================
@@ -323,16 +323,15 @@ exports.analyzePlanOnly = async (req, res) => {
       mime.startsWith("image/") ||
       [".png", ".jpg", ".jpeg", ".webp"].some((e) => name.endsWith(e));
 
-    if (!isImage) {
+    if (!isImage && !isPdf(req.file)) {
       return res.status(400).json({
-        message:
-          "Vision analysis requires an IMAGE (png/jpg/webp). Convert PDF to image first.",
+        message: "The plan must be an image or a PDF",
         mimetype: mime,
       });
     }
 
     try {
-      const analysis = await analyzeFloorPlanImage(req.file.path);
+      const analysis = await analyzeFloorPlanImage(planImageUrl(req.file));
       return res.json({ message: "Plan analyzed successfully", analysis });
     } catch (e) {
       console.error("Vision analyze error:", e);

@@ -3,6 +3,7 @@
 // The output keys stay compatible with the Flutter app; utils/planAnalysis.js
 // normalizes them for the BOQ engine.
 const OpenAI = require("openai");
+const cloudinary = require("../config/cloudinaryConfig");
 
 // Model is configurable; gpt-4o reads dimension strings far more reliably than gpt-4o-mini.
 const VISION_MODEL = process.env.OPENAI_VISION_MODEL || "gpt-4o";
@@ -54,6 +55,19 @@ Return ONLY this JSON object:
 }
 `;
 
+const isPdf = (file) => /\.pdf$/i.test(file.originalname || "");
+
+// The model reads images only, so Cloudinary renders the first page of a PDF as a JPG.
+function planImageUrl(file) {
+  if (!isPdf(file)) return file.path;
+  return cloudinary.url(file.filename, {
+    secure: true,
+    sign_url: true,
+    format: "jpg",
+    transformation: [{ density: 200, page: 1 }, { width: 2048, height: 2048, crop: "limit" }],
+  });
+}
+
 async function analyzeFloorPlanImage(imageUrl) {
   try {
     const response = await getClient().chat.completions.create({
@@ -79,4 +93,4 @@ async function analyzeFloorPlanImage(imageUrl) {
   }
 }
 
-module.exports = { analyzeFloorPlanImage, VISION_MODEL };
+module.exports = { analyzeFloorPlanImage, planImageUrl, isPdf, VISION_MODEL };

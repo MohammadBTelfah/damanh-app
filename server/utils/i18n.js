@@ -101,7 +101,7 @@ const EXACT = {
   "Project created successfully": "تم إنشاء المشروع",
   "Floor area is required for the estimate": "مساحة الطابق مطلوبة للتقدير",
   "Plan file is required": "ملف المخطط مطلوب",
-  "Vision analysis requires an IMAGE (png/jpg/webp). Convert PDF to image first.": "تحليل المخطط يحتاج صورة (png/jpg/webp). حوّل ملف PDF إلى صورة أولاً.",
+  "The plan must be an image or a PDF": "يجب أن يكون المخطط صورة أو ملف PDF",
   "Plan analyzed successfully": "تم تحليل المخطط",
   "AI is unavailable now. Fill details manually.": "التحليل الآلي غير متاح الآن. أدخل التفاصيل يدوياً.",
   "Vision analysis failed": "تعذّر تحليل المخطط",
